@@ -93,18 +93,20 @@ export function ServicesList({ withHeader = true }: { withHeader?: boolean }) {
                 </span>
                 <div>
                   <p className="text-sm font-bold text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-1 font-serif text-2xl font-medium md:text-[1.75rem]">{s.title}</h3>
+                  <h3 className="mt-1 font-serif text-xl font-medium tracking-[0.04em] uppercase md:text-2xl">{s.title}</h3>
                   <p className="mt-2 text-muted">{s.text}</p>
                   {"link" in s && s.link && (
                     <a
                       href={s.link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 py-1 font-bold text-green-deep"
+                      className="group mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-green-deep/30 px-4 font-bold text-green-deep transition-colors hover:border-green-deep hover:bg-green/10"
                     >
-                      <span className="link-draw">{s.link.label}</span>
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                      <span className="font-normal text-muted">&nbsp;for more information.</span>
+                      {s.link.label}
+                      <ArrowUpRight
+                        className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
                     </a>
                   )}
                 </div>
