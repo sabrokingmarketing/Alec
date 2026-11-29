@@ -29,7 +29,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 bg-ink/95 text-white backdrop-blur supports-[backdrop-filter]:bg-ink/85">
+    <header className="sticky top-0 z-40 border-b border-line bg-white text-ink">
       <div className="wrap flex h-20 items-center justify-between gap-6">
         <Link href="/" className="shrink-0" aria-label={`${site.name} – home`} onClick={() => setOpen(false)}>
           <Image
@@ -50,7 +50,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`link-draw py-2 text-[0.95rem] font-semibold ${active ? "text-green" : "text-white/85 hover:text-white"}`}
+                className={`link-draw py-2 text-[0.95rem] font-semibold ${active ? "text-green-deep" : "text-ink/80 hover:text-ink"}`}
               >
                 {item.label}
               </Link>
@@ -64,7 +64,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-full border border-white/25 md:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -75,15 +75,15 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 top-20 bottom-0 z-40 bg-ink md:hidden">
-          <nav aria-label="Mobile" className="wrap flex h-full flex-col gap-2 pt-8 pb-10">
+        <div id="mobile-menu" className="fixed inset-x-0 top-20 bottom-0 z-40 bg-white md:hidden">
+          <nav aria-label="Mobile" className="wrap flex h-full flex-col gap-2 pt-8 pb-24">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className="border-b border-white/10 py-5 font-serif text-3xl"
+                className="border-b border-line py-5 font-serif text-3xl text-ink"
               >
                 {item.label}
               </Link>
@@ -93,7 +93,7 @@ export function Header() {
                 <Phone className="size-5" aria-hidden="true" />
                 Call {site.contact.phoneDisplay}
               </a>
-              <p className="text-center text-sm text-soft">
+              <p className="text-center text-sm text-muted">
                 {site.contact.addressLines.join(", ")} {site.contact.addressNote}
               </p>
             </div>
