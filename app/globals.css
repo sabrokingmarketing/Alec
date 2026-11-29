@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* Brand colours come from the logo: acacia green + lettering teal.
+   "-deep" versions are darker so text on light backgrounds passes WCAG AA. */
+@theme {
+  --color-ink: #0e1c1a;
+  --color-ink-2: #142926;
+  --color-paper: #f7f6f1;
+  --color-surface: #ffffff;
+  --color-line: #dcddd3;
+  --color-muted: #4b5a56;
+  --color-soft: #b9c4c1;
+  --color-green: #86c542;
+  --color-green-deep: #3b6b12;
+  --color-teal: #6db7c0;
+  --color-teal-deep: #1f5f67;
+
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "EB Garamond Variable", ui-serif, Georgia, serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Section anchors land below the sticky header */
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2rem;
+  }
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Buttons: step on hover, press on click ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform 200ms var(--ease-out-soft),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 80ms;
+}
+.btn svg {
+  transition: transform 200ms var(--ease-out-soft);
+}
+.btn:hover svg.nudge {
+  transform: translateX(3px);
+}
+.btn-primary {
+  background: var(--color-green);
+  color: var(--color-ink);
+}
+.btn-primary:hover {
+  background: #97d150;
+  box-shadow: 0 10px 24px -12px rgb(134 197 66 / 0.8);
+}
+.btn-ghost-dark {
+  border: 1.5px solid rgb(255 255 255 / 0.28);
+  color: #fff;
+}
+.btn-ghost-dark:hover {
+  border-color: var(--color-teal);
+  background: rgb(255 255 255 / 0.06);
+}
+.btn-ghost {
+  border: 1.5px solid var(--color-ink);
+  color: var(--color-ink);
+}
+.btn-ghost:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+/* Text link: underline draws in on hover */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 300ms var(--ease-out-soft);
+}
+.link-draw:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Linked cards lift 2px; photos zoom inside their frame */
+.card-lift {
+  transition:
+    transform 250ms var(--ease-out-soft),
+    box-shadow 250ms var(--ease-out-soft),
+    border-color 250ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -24px rgb(14 28 26 / 0.45);
+}
+.photo-zoom img {
+  transition: transform 600ms var(--ease-out-soft);
+}
+.photo-zoom:hover img {
+  transform: scale(1.03);
+}
+
+/* ---------- Hero entrance (plays once on load) ---------- */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.07;
+  }
+}
+[data-enter] > * {
+  animation: enter-up 700ms var(--ease-out-soft) both;
+}
+[data-enter] > *:nth-child(2) {
+  animation-delay: 80ms;
+}
+[data-enter] > *:nth-child(3) {
+  animation-delay: 160ms;
+}
+[data-enter] > *:nth-child(4) {
+  animation-delay: 240ms;
+}
+[data-enter] > *:nth-child(5) {
+  animation-delay: 320ms;
+}
+/* Faint acacia tree from the logo, used as a background mark */
+.decor-tree {
+  opacity: 0.07;
+  animation: enter-fade 1400ms var(--ease-out-soft) 200ms both;
+}
+
+/* ---------- The bail moment: words light up as the section scrolls past ---------- */
+.lightup span {
+  color: rgb(255 255 255 / 0.95);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lightup span {
+      color: rgb(255 255 255 / 0.22);
+      animation: word-light linear both;
+      animation-timeline: view();
+      animation-range: cover 18% cover 48%;
+    }
+    .lightup span.accent {
+      animation-name: word-light-accent;
+    }
+  }
+}
+.lightup span.accent {
+  color: var(--color-green);
+}
+@keyframes word-light {
+  to {
+    color: rgb(255 255 255 / 0.95);
+  }
+}
+@keyframes word-light-accent {
+  to {
+    color: var(--color-green);
+  }
+}
+
+/* FAQ accordion */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details .faq-plus {
+  transition: transform 250ms var(--ease-out-soft);
+}
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+/* WhatsApp button gentle settle-in */
+@keyframes wa-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.wa-float {
+  animation: wa-in 500ms var(--ease-out-soft) 900ms both;
+}
+
+/* ---------- Respect reduced motion: everything rests, nothing stays hidden ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover,
+  .card-lift:hover {
+    transform: none;
+  }
+  .photo-zoom:hover img {
+    transform: none;
+  }
+}
