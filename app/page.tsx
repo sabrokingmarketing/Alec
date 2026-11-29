@@ -2,9 +2,11 @@ import Image from "next/image";
 import { ArrowUpRight, Clock, MapPin, Phone, Scale } from "lucide-react";
 import { site, whatsappLink } from "@/content/site";
 import { WhatsAppIcon } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
+import { faqSchema } from "@/lib/schema";
 import { BailMoment, ContactBand, Faq, LocationCard, ServicesList, Situations } from "@/components/sections";
 
-export const metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const c = site.contact;
@@ -116,6 +118,7 @@ export default function Home() {
 
       <Faq />
       <ContactBand />
+      <JsonLd data={faqSchema(site.faqs)} />
     </>
   );
 }

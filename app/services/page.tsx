@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
 import { ContactBand, PageHero, ServicesList, Situations } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Legal Services in Krugersdorp & West Rand",
   description:
-    "Criminal law, 24 hour bail applications, civil litigation, antenuptial agreements, maintenance, divorce, third party claims, expungement of criminal records, property and firearm licenses in Krugersdorp.",
+    "Criminal law, 24 hour bail, divorce, maintenance, antenuptial agreements, civil litigation, third party claims, record expungement and property in Krugersdorp.",
   alternates: { canonical: "/services" },
-  openGraph: { url: "/services" },
 };
 
 export default function ServicesPage() {
@@ -20,6 +21,7 @@ export default function ServicesPage() {
       <ServicesList withHeader={false} />
       <Situations />
       <ContactBand />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])} />
     </>
   );
 }

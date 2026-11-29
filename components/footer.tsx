@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-ink text-white">
       <div className="wrap grid gap-12 py-16 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
           <Image src="/images/logo.png" alt={site.legalName} width={1263} height={326} className="h-12 w-auto" />
           <p className="mt-6 max-w-sm text-soft">
             {site.tagline} {site.attorney.name} {site.attorney.qualification}, {c.addressLines[1]}.
@@ -37,6 +37,19 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-3">
+          <h2 className="eyebrow text-teal">Services</h2>
+          <ul className="mt-5 space-y-1">
+            {site.services.map((sv) => (
+              <li key={sv.slug}>
+                <Link href={`/services/${sv.slug}`} className="link-draw inline-block py-1 text-sm text-white/85 hover:text-white">
+                  {sv.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-2">
           <h2 className="eyebrow text-teal">Pages</h2>
           <ul className="mt-5 space-y-1">
             {[
@@ -54,7 +67,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="md:col-span-4">
+        <div className="md:col-span-3">
           <h2 className="eyebrow text-teal">Contact</h2>
           <ul className="mt-5 space-y-4 text-white/85">
             <li>

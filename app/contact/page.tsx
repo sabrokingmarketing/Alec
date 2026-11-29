@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
 import { ContactForm } from "@/components/contact-form";
 import { ContactDetails, LocationCard, PageHero } from "@/components/sections";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact Attorneys in Krugersdorp CBD",
   description: `Call ${site.contact.phoneDisplay}, email ${site.contact.email} or visit 111 Commissioner Street, Krugersdorp CBD, opposite Krugersdorp SAPS.`,
   alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact" },
 };
 
 export default function ContactPage() {
@@ -38,6 +39,7 @@ export default function ContactPage() {
           <LocationCard tall />
         </div>
       </section>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact Us", path: "/contact" }])} />
     </>
   );
 }

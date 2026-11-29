@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
 import { PageHero } from "@/components/sections";
 import { site } from "@/content/site";
 
@@ -6,7 +8,6 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description: `How ${site.name} collects, uses and protects your personal information in line with the Protection of Personal Information Act (POPIA).`,
   alternates: { canonical: "/privacy-policy" },
-  openGraph: { url: "/privacy-policy" },
 };
 
 export default function PrivacyPage() {
@@ -104,6 +105,7 @@ export default function PrivacyPage() {
           </div>
         </div>
       </section>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Privacy Policy", path: "/privacy-policy" }])} />
     </>
   );
 }

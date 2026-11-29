@@ -9,8 +9,9 @@ export const site = {
   legalName: "Alec Fourie Attorneys Inc.",
   tagline: "Your Local West Rand Attorneys!",
   url: "https://alecfourieattorneys.co.za",
+  seoTitle: "Attorneys in Krugersdorp | 24 Hour Bail & Divorce | Alec Fourie",
   description:
-    "Alec Fourie Attorneys in Krugersdorp CBD, opposite Krugersdorp SAPS. Criminal law, 24 hour bail applications, divorce, maintenance, antenuptial agreements, civil litigation, third party claims, expungement of criminal records and property.",
+    "West Rand attorneys in Krugersdorp CBD, opposite SAPS. 24 hour bail, criminal law, divorce, antenuptial agreements, property and more. Call 082 375 2708.",
 
   attorney: {
     name: "Alec Fourie",
@@ -164,6 +165,126 @@ export type Service = (typeof site.services)[number];
 
 export const whatsappLink = (message?: string) =>
   `https://wa.me/${site.contact.whatsappNumber}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+
+
+/**
+ * SEO wording for each service page (/services/<slug>).
+ * Built only from what the firm offers; no invented claims.
+ */
+export const serviceSeo: Record<
+  string,
+  { h1: string; title: string; description: string; intro: string; image: string; imageAlt: string; faqs?: number[] }
+> = {
+  "criminal-law": {
+    h1: "Criminal Law Attorney in Krugersdorp",
+    title: "Criminal Lawyer Krugersdorp | Criminal Defence West Rand",
+    description:
+      "Criminal defence attorney in Krugersdorp CBD, opposite Krugersdorp SAPS. Representation in criminal cases to protect your rights and ensure a fair trial. Call 082 375 2708.",
+    intro:
+      "Charged with a crime or under investigation? Alec Fourie Attorneys provides defence and representation in criminal cases across the West Rand, from our office right opposite Krugersdorp SAPS.",
+    image: "/images/handcuffs.jpg",
+    imageAlt: "Hands in handcuffs behind a person's back",
+    faqs: [0, 1],
+  },
+  "24-hour-bail-applications": {
+    h1: "24 Hour Bail Applications in Krugersdorp",
+    title: "24 Hour Bail Attorney Krugersdorp | Bail Applications West Rand",
+    description:
+      "Arrested? We offer 24 hour bail applications in Krugersdorp and the West Rand. Round-the-clock help to secure bail promptly and efficiently. Call 082 375 2708 now.",
+    intro:
+      "When someone is arrested, every hour counts. We offer round-the-clock assistance to secure bail promptly and efficiently, anytime you need it. Our office is directly opposite Krugersdorp SAPS.",
+    image: "/images/handcuffs.jpg",
+    imageAlt: "Hands in handcuffs behind a person's back",
+    faqs: [0],
+  },
+  "civil-litigation": {
+    h1: "Civil Litigation Attorney in Krugersdorp",
+    title: "Civil Litigation Lawyer Krugersdorp | Disputes West Rand",
+    description:
+      "Civil litigation attorney in Krugersdorp. We handle disputes between individuals or organisations with professionalism and dedication. Call 082 375 2708.",
+    intro:
+      "Caught up in a dispute with a person or a business? We handle civil disputes between individuals or organisations with professionalism and dedication, working towards a favourable outcome for you.",
+    image: "/images/criminal-record.jpg",
+    imageAlt: "A man holding his hand to his forehead",
+  },
+  "antenuptial-agreements": {
+    h1: "Antenuptial Agreements in Krugersdorp",
+    title: "Antenuptial Agreement Krugersdorp | ANC Attorney West Rand",
+    description:
+      "Getting married? We draft and review antenuptial agreements (ANCs) in Krugersdorp to protect your assets and interests before marriage. Call 082 375 2708.",
+    intro:
+      "Getting married? Let us assist you with your antenuptial agreement. We draft and review antenuptial agreements to protect your assets and interests before you say I do.",
+    image: "/images/wedding-rings.jpg",
+    imageAlt: "Two wedding rings resting on a wooden surface",
+    faqs: [3],
+  },
+  maintenance: {
+    h1: "Maintenance Attorney in Krugersdorp",
+    title: "Maintenance Lawyer Krugersdorp | Child & Spousal Maintenance",
+    description:
+      "Maintenance attorney in Krugersdorp. Help negotiating and enforcing maintenance agreements to ensure fair financial support after divorce. Call 082 375 2708.",
+    intro:
+      "We assist with the negotiation and enforcement of maintenance agreements, so that financial support after divorce is fair.",
+    image: "/images/wedding-rings.jpg",
+    imageAlt: "Two wedding rings resting on a wooden surface",
+  },
+  divorce: {
+    h1: "Divorce Attorney in Krugersdorp",
+    title: "Divorce Lawyer Krugersdorp | Contested & Uncontested Divorce",
+    description:
+      "Divorce attorney in Krugersdorp for contested and uncontested divorces. We guide you through every step. Call Alec Fourie Attorneys on 082 375 2708.",
+    intro:
+      "Contested or uncontested: whether you and your spouse agree on the terms or need assistance resolving disputes, we guide you through every step of your divorce.",
+    image: "/images/wedding-rings.jpg",
+    imageAlt: "Two wedding rings resting on a wooden surface",
+    faqs: [2],
+  },
+  "third-party-claims": {
+    h1: "Third Party Claims in Krugersdorp",
+    title: "Third Party Claims Attorney Krugersdorp | Injury & Loss",
+    description:
+      "Third party claims attorney in Krugersdorp. We represent clients in claims against third parties for compensation due to injury or loss. Call 082 375 2708.",
+    intro:
+      "Injured or suffered a loss because of someone else? We represent clients in claims against third parties for compensation due to injury or loss.",
+    image: "/images/criminal-record.jpg",
+    imageAlt: "A man holding his hand to his forehead",
+  },
+  "expungement-of-criminal-records": {
+    h1: "Expungement of Criminal Records in Krugersdorp",
+    title: "Criminal Record Expungement Krugersdorp | Clear Your Name",
+    description:
+      "Have a criminal record? We help clients in Krugersdorp and the West Rand clear their criminal records and move forward with a clean slate. Call 082 375 2708.",
+    intro:
+      "A criminal record can follow you for years. We can help you clear your name, so you can move forward with a clean slate.",
+    image: "/images/criminal-record.jpg",
+    imageAlt: "A man holding his hand to his forehead",
+    faqs: [1],
+  },
+  property: {
+    h1: "Sell Your Property in Krugersdorp",
+    title: "Sell Your Property Krugersdorp | One Stop Shop | Alec Fourie",
+    description:
+      "Selling your property in Krugersdorp or the West Rand? Let us list and sell your property. Your one stop shop. Call Alec Fourie Attorneys on 082 375 2708.",
+    intro: "Selling your property? Let us list and sell your property. Your one stop shop.",
+    image: "/images/property-for-sale.jpg",
+    imageAlt: "A modern house with a red For Sale sign in the garden",
+    faqs: [4],
+  },
+  "firearm-licenses": {
+    h1: "Firearm Licence Applications and Renewals",
+    title: "Firearm Licence Renewals & Applications Krugersdorp",
+    description:
+      "We take the hassle out of firearm licence renewals and applications, through Son Of A Gun. Based in Krugersdorp CBD. Call 082 375 2708.",
+    intro:
+      "We take the hassle out of firearm license renewals and applications. Visit Son Of A Gun for more information.",
+    image: "",
+    imageAlt: "",
+    faqs: [5],
+  },
+};
+
+/** Map coordinates of the office, from the firm's own Google Maps pin */
+export const geo = { latitude: -26.100133, longitude: 27.763517 };
 
 /*
  * TODO list for the owner (nothing below is shown on the site until filled in):

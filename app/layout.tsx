@@ -6,45 +6,40 @@ import { site } from "@/content/site";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { JsonLd } from "@/components/json-ld";
+import { firmSchema, websiteSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} – ${site.tagline}`,
+    default: site.seoTitle,
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.legalName }],
+  creator: site.legalName,
+  publisher: site.legalName,
+  category: "Legal services",
+  formatDetection: { telephone: true, email: true, address: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  other: { "geo.region": "ZA-GP", "geo.placename": "Krugersdorp", "geo.position": "-26.100133;27.763517", ICBM: "-26.100133, 27.763517" },
   openGraph: {
+    title: site.seoTitle,
+    description: site.description,
+    url: "/",
     type: "website",
     locale: "en_ZA",
     siteName: site.name,
     images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: site.legalName }],
   },
-  twitter: { card: "summary_large_image", images: ["/images/og.jpg"] },
+  twitter: { card: "summary_large_image", title: site.seoTitle, description: site.description, images: ["/images/og.jpg"] },
 };
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "LegalService",
-  name: site.legalName,
-  url: site.url,
-  image: `${site.url}/images/og.jpg`,
-  telephone: "+27823752708",
-  email: site.contact.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.contact.addressLines[0],
-    addressLocality: "Krugersdorp",
-    addressRegion: "Gauteng",
-    addressCountry: "ZA",
-  },
-  areaServed: "West Rand",
-  sameAs: [site.contact.facebook],
-};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -62,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <WhatsAppButton />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={[firmSchema(), websiteSchema()]} />
       </body>
     </html>
   );
