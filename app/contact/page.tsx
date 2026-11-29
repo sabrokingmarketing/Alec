@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
-import { ContactDetails, PageHero } from "@/components/sections";
+import { ContactDetails, LocationCard, PageHero } from "@/components/sections";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -11,7 +11,6 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const c = site.contact;
   return (
     <>
       <PageHero
@@ -36,15 +35,7 @@ export default function ContactPage() {
       </section>
       <section aria-label="Map" className="pb-20 md:pb-28">
         <div className="wrap">
-          <div className="overflow-hidden rounded-3xl border border-line bg-surface">
-            <iframe
-              src={c.mapEmbed}
-              title={`Map showing ${site.name} at ${c.addressLines.join(", ")}`}
-              className="block h-[24rem] w-full md:h-[32rem]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+          <LocationCard tall />
         </div>
       </section>
     </>

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, Plus } from "lucide-react";
@@ -121,7 +122,7 @@ export function ServicesList({ withHeader = true }: { withHeader?: boolean }) {
 
 /** The one "moment": words light up as the section scrolls into view */
 export function BailMoment() {
-  const words = "Got arrested? We offer 24 hour bail applications — round-the-clock help, anytime you need it.".split(" ");
+  const words = "Got arrested? We offer 24 hour bail applications. Round-the-clock help, anytime you need it.".split(" ");
   const accent = new Set(["24", "hour", "bail"]);
   return (
     <section aria-label="24 hour bail applications" className="relative overflow-hidden bg-ink py-24 text-white md:py-36">
@@ -136,9 +137,9 @@ export function BailMoment() {
         <p className="eyebrow text-teal">Available 24 hours</p>
         <p className="lightup mt-6 max-w-5xl font-serif text-4xl leading-[1.1] font-medium md:text-7xl">
           {words.map((w, i) => (
-            <span key={i} className={accent.has(w) ? "accent" : undefined}>
-              {w}{" "}
-            </span>
+            <Fragment key={i}>
+              <span className={accent.has(w) ? "accent" : undefined}>{w}</span>{" "}
+            </Fragment>
           ))}
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -281,5 +282,78 @@ export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: st
         <p className="mt-6 max-w-2xl text-lg text-soft md:text-xl">{intro}</p>
       </div>
     </section>
+  );
+}
+
+/** Stylised street-map ground, shown behind the live Google map (and on its own if the map cannot load) */
+function MapArt() {
+  return (
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
+      <rect width="400" height="300" fill="#0e1c1a" />
+      <g fill="#142926">
+        {[0, 1, 2, 3, 4].map((c) =>
+          [0, 1, 2, 3].map((r) => (
+            <rect key={`${c}-${r}`} x={c * 88 - 20} y={r * 80 - 10} width="74" height="66" rx="8" />
+          )),
+        )}
+      </g>
+      <g stroke="#1d3a35" strokeWidth="3" fill="none">
+        <path d="M-10 228 C 90 200, 160 250, 410 196" />
+        <path d="M250 -10 L 300 310" />
+      </g>
+      <path d="M-10 140 L 410 112" stroke="#6db7c0" strokeOpacity="0.35" strokeWidth="5" fill="none" />
+      <g transform="translate(196 92)">
+        <circle r="34" fill="#86c542" className="map-pulse" />
+        <circle r="16" fill="#86c542" fillOpacity="0.25" />
+        <path d="M0 -26 C -11 -26 -18 -18 -18 -8 C -18 6 0 20 0 20 C 0 20 18 6 18 -8 C 18 -18 11 -26 0 -26 Z" fill="#86c542" />
+        <circle cy="-9" r="6" fill="#0e1c1a" />
+      </g>
+    </svg>
+  );
+}
+
+/** Location card: live map + address that opens Google Maps */
+export function LocationCard({ tall = false }: { tall?: boolean }) {
+  const c = site.contact;
+  return (
+    <div className={`relative overflow-hidden rounded-3xl border border-line bg-ink ${tall ? "h-[30rem] md:h-[34rem]" : "h-[28rem] md:h-[32rem]"}`}>
+      <MapArt />
+      <iframe
+        src={c.mapEmbed}
+        title={`Map showing ${site.name} at ${c.addressLines.join(", ")}`}
+        className="absolute inset-0 h-full w-full"
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+      <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white p-5 shadow-[0_20px_50px_-20px_rgb(14_28_26/0.6)] sm:inset-x-auto sm:left-5 sm:bottom-5 sm:w-[22rem] md:p-6">
+        <p className="eyebrow text-teal-deep">Find us</p>
+        <a
+          href={c.mapLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-2 flex items-start gap-3"
+          aria-label={`Open ${c.addressLines.join(", ")} in Google Maps`}
+        >
+          <span className="mt-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-green text-ink">
+            <MapPin className="size-[18px]" aria-hidden="true" />
+          </span>
+          <span>
+            <span className="link-draw font-serif text-[1.45rem] leading-tight font-medium text-ink">
+              {c.addressLines[0]}, {c.addressLines[1]}
+            </span>
+            <span className="mt-1 block text-sm text-muted">Opposite Krugersdorp SAPS</span>
+          </span>
+        </a>
+        <a
+          href={c.mapLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-primary mt-5 min-h-11 w-full text-[0.95rem]"
+        >
+          Open in Google Maps
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
   );
 }

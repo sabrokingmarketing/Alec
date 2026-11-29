@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, Clock, MapPin, Phone, Scale } from "lucide-react";
 import { site, whatsappLink } from "@/content/site";
 import { WhatsAppIcon } from "@/components/icons";
-import { BailMoment, ContactBand, Faq, ServicesList, Situations } from "@/components/sections";
+import { BailMoment, ContactBand, Faq, LocationCard, ServicesList, Situations } from "@/components/sections";
 
 export const metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 
@@ -109,15 +109,7 @@ export default function Home() {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-3xl border border-line bg-surface">
-              <iframe
-                src={c.mapEmbed}
-                title={`Map showing ${site.name} at ${c.addressLines.join(", ")}`}
-                className="block h-[22rem] w-full md:h-[30rem]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+            <LocationCard />
           </div>
         </div>
       </section>
