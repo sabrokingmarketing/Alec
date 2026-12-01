@@ -102,27 +102,28 @@ export function ServicesList({ withHeader = true }: { withHeader?: boolean }) {
                     </Link>
                   </h3>
                   <p className="mt-2 text-muted">{s.text}</p>
-                  <Link
-                    href={`/services/${s.slug}`}
-                    className="mt-3 inline-flex items-center gap-1.5 py-1 text-sm font-bold text-green-deep"
-                    aria-label={`Read more about ${s.title}`}
-                  >
-                    <span className="link-draw">Read more</span>
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
-                  {"link" in s && s.link && (
+                  {"link" in s && s.link ? (
                     <a
                       href={s.link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group mt-3 ml-0 inline-flex min-h-11 sm:ml-3 items-center gap-2 rounded-full border border-green-deep/30 px-4 font-bold text-green-deep transition-colors hover:border-green-deep hover:bg-green/10"
+                      className="group mt-3 inline-flex items-center gap-1.5 py-1 text-sm font-bold text-green-deep"
                     >
-                      {s.link.label}
+                      <span className="link-draw">{s.link.label}</span>
                       <ArrowUpRight
                         className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
                       />
                     </a>
+                  ) : (
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="group mt-3 inline-flex items-center gap-1.5 py-1 text-sm font-bold text-green-deep"
+                      aria-label={`Read more about ${s.title}`}
+                    >
+                      <span className="link-draw">Read more</span>
+                      <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                    </Link>
                   )}
                 </div>
               </div>
