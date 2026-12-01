@@ -135,7 +135,8 @@ export const site = {
       title: "Firearm Licenses",
       icon: "badge",
       text: "We take the hassle out of firearm license renewals and applications.",
-      link: { label: "Visit Son Of A Gun", href: "https://sonofagun.co.za" },
+      // TODO: switch to "https://sonofagun.co.za" once that domain points to the new Son Of A Gun site.
+      link: { label: "Visit Son Of A Gun", href: "https://gunalec.vercel.app" },
     },
   ],
 
@@ -163,7 +164,7 @@ export const site = {
     },
     {
       q: "Do you help with firearm licences?",
-      a: "Firearm license renewals and applications are handled through Son Of A Gun. Visit sonofagun.co.za for more information.",
+      a: "Firearm license renewals and applications are handled through Son Of A Gun, which also helps with competency certificates and estate firearms. Visit the Son Of A Gun website for more information.",
     },
   ],
 } as const;
