@@ -29,7 +29,7 @@ export default function ContactPage() {
           </div>
           <div className="rounded-3xl border border-line bg-surface p-6 md:p-10 lg:col-span-7">
             <h2 className="font-serif text-3xl font-medium md:text-4xl">Send us a message</h2>
-            <p className="mt-2 mb-8 text-muted">Fill in your details and send them straight to us on WhatsApp or by email.</p>
+            <p className="mt-2 mb-8 text-muted">Fill in your details and your message goes straight to our office inbox.</p>
             <ContactForm />
           </div>
         </div>

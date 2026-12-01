@@ -97,7 +97,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="wrap flex flex-col gap-2 py-6 text-sm text-soft md:flex-row md:justify-between">
-          <p>© {site.legalName} All rights reserved.</p>
+          <p>© {site.legalName} All rights reserved. Stock photos: Freepik.</p>
           <Link href="/privacy-policy" className="link-draw self-start hover:text-white md:self-auto">
             Privacy Policy (POPIA)
           </Link>

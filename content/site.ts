@@ -29,6 +29,13 @@ export const site = {
     mapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3582.962794535393!2d27.763516576607607!3d-26.100133159745898!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e95999404e2a2c3%3A0x5db0753d655bce87!2sAlec%20Fourie%20Attorneys!5e0!3m2!1sen!2sza!4v1736857656386!5m2!1sen!2sza",
     facebook: "https://www.facebook.com/profile.php?id=100063656271906",
+    /**
+     * Contact form delivery (free, no API key): FormSubmit.co emails every
+     * enquiry to this address. The FIRST enquiry sends an activation email to
+     * the inbox: open it and click "Activate Form" once. After that, all
+     * enquiries arrive as normal emails.
+     */
+    formEndpoint: "https://formsubmit.co/ajax/info@alecfourieattorneys.co.za",
     // TODO: Office hours are not on the current website. Add them here, e.g. "Mon–Fri 08:00–17:00".
     hours: "",
   },

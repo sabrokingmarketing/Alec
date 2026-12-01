@@ -1,23 +1,25 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Mail } from "lucide-react";
+import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
 import { site, whatsappLink } from "@/content/site";
 import { WhatsAppIcon } from "./icons";
 
 type Fields = { name: string; email: string; phone: string; subject: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
+type Status = "idle" | "sending" | "sent" | "error";
 
 const empty: Fields = { name: "", email: "", phone: "", subject: "", message: "" };
 
 /**
- * No server needed: the form puts the message together and opens
- * WhatsApp (or the visitor's email app) with everything filled in.
+ * Sends the enquiry straight to the office email through FormSubmit
+ * (see contact.formEndpoint in content/site.ts). No server or API key needed.
  */
 export function ContactForm({ tone = "light" }: { tone?: "light" | "dark" }) {
   const [f, setF] = useState<Fields>(empty);
+  const [honey, setHoney] = useState(""); // hidden spam trap
   const [errors, setErrors] = useState<Errors>({});
-  const [opened, setOpened] = useState<null | "whatsapp" | "email">(null);
+  const [status, setStatus] = useState<Status>("idle");
 
   const validate = (): Errors => {
     const e: Errors = {};
@@ -30,24 +32,40 @@ export function ContactForm({ tone = "light" }: { tone?: "light" | "dark" }) {
     return e;
   };
 
-  const body = () =>
-    `Name: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}\nSubject: ${f.subject}${f.message ? `\n\n${f.message}` : ""}`;
-
-  const send = (via: "whatsapp" | "email") => (ev?: FormEvent) => {
-    ev?.preventDefault();
+  const onSubmit = async (ev: FormEvent) => {
+    ev.preventDefault();
+    if (status === "sending") return;
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) {
-      const first = Object.keys(e)[0];
-      document.getElementById(`cf-${first}`)?.focus();
+      document.getElementById(`cf-${Object.keys(e)[0]}`)?.focus();
       return;
     }
-    if (via === "whatsapp") {
-      window.open(whatsappLink(body()), "_blank", "noopener,noreferrer");
-    } else {
-      window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(body())}`;
+    if (honey) return; // a bot filled the hidden field
+    setStatus("sending");
+    try {
+      const res = await fetch(site.contact.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `Website enquiry: ${f.subject}`,
+          _template: "table",
+          _captcha: "false",
+          _replyto: f.email,
+          Name: f.name,
+          Email: f.email,
+          Phone: f.phone,
+          Subject: f.subject,
+          Message: f.message || "(no message)",
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (!res.ok || String(data.success) === "false") throw new Error("send failed");
+      setStatus("sent");
+      setF(empty);
+    } catch {
+      setStatus("error");
     }
-    setOpened(via);
   };
 
   const dark = tone === "dark";
@@ -56,6 +74,26 @@ export function ContactForm({ tone = "light" }: { tone?: "light" | "dark" }) {
     dark ? "border-white/20 bg-white/5 text-white placeholder:text-white/40" : "border-line bg-surface text-ink placeholder:text-muted/70"
   }`;
   const err = `mt-1.5 text-sm font-medium ${dark ? "text-[#ffb4a8]" : "text-[#b42318]"}`;
+  const sub = dark ? "text-soft" : "text-muted";
+
+  if (status === "sent") {
+    return (
+      <div role="status" className={`rounded-2xl border p-8 ${dark ? "border-white/15 bg-white/5" : "border-line bg-paper"}`}>
+        <CircleCheck className={`size-10 ${dark ? "text-green" : "text-green-deep"}`} aria-hidden="true" />
+        <h3 className={`mt-4 font-serif text-3xl font-medium ${dark ? "text-white" : "text-ink"}`}>Thank you. Your message is sent.</h3>
+        <p className={`mt-2 ${sub}`}>
+          It has gone straight to {site.contact.email}. We will get back to you as soon as possible. For anything urgent, call{" "}
+          <a href={site.contact.phoneLink} className={`font-bold whitespace-nowrap underline ${dark ? "text-white" : "text-ink"}`}>
+            {site.contact.phoneDisplay}
+          </a>
+          .
+        </p>
+        <button type="button" onClick={() => setStatus("idle")} className={`btn mt-6 ${dark ? "btn-ghost-dark" : "btn-ghost"}`}>
+          Send another message
+        </button>
+      </div>
+    );
+  }
 
   const field = (key: keyof Fields, text: string, type = "text", autoComplete?: string) => (
     <div>
@@ -82,7 +120,7 @@ export function ContactForm({ tone = "light" }: { tone?: "light" | "dark" }) {
   );
 
   return (
-    <form noValidate onSubmit={send("whatsapp")} className="grid gap-5">
+    <form noValidate onSubmit={onSubmit} className="grid gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
         {field("name", "Your Name", "text", "name")}
         {field("email", "Your Email", "email", "email")}
@@ -93,7 +131,7 @@ export function ContactForm({ tone = "light" }: { tone?: "light" | "dark" }) {
       </div>
       <div>
         <label htmlFor="cf-message" className={label}>
-          Your Message <span className={dark ? "font-normal text-soft" : "font-normal text-muted"}>(optional)</span>
+          Your Message <span className={`font-normal ${sub}`}>(optional)</span>
         </label>
         <textarea
           id="cf-message"
@@ -104,20 +142,42 @@ export function ContactForm({ tone = "light" }: { tone?: "light" | "dark" }) {
           className={`${input} resize-y`}
         />
       </div>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <button type="submit" className="btn btn-primary">
+      {/* Spam trap: hidden from people, bots fill it in */}
+      <input
+        type="text"
+        name="_honey"
+        tabIndex={-1}
+        autoComplete="off"
+        value={honey}
+        onChange={(e) => setHoney(e.target.value)}
+        className="hidden"
+        aria-hidden="true"
+      />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <button type="submit" disabled={status === "sending"} className="btn-pill btn-pill-primary disabled:opacity-70">
+          {status === "sending" ? "Sending…" : "Send message"}
+          <span className="btn-pill-icon">
+            {status === "sending" ? (
+              <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
+            ) : (
+              <ArrowRight className="size-5" aria-hidden="true" />
+            )}
+          </span>
+        </button>
+        <a
+          href={whatsappLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex min-h-11 items-center gap-2 px-2 font-semibold ${dark ? "text-white/85 hover:text-white" : "text-ink/80 hover:text-ink"}`}
+        >
           <WhatsAppIcon className="size-5" />
-          Send on WhatsApp
-        </button>
-        <button type="button" onClick={send("email")} className={`btn ${dark ? "btn-ghost-dark" : "btn-ghost"}`}>
-          <Mail className="size-5" aria-hidden="true" />
-          Send by email
-        </button>
+          <span className="link-draw">Or WhatsApp us</span>
+        </a>
       </div>
-      <p aria-live="polite" className={`text-sm ${dark ? "text-soft" : "text-muted"}`}>
-        {opened === "whatsapp" && "WhatsApp has opened with your message filled in. Press send there to reach us."}
-        {opened === "email" && "Your email app has opened with your message filled in. Press send there to reach us."}
-        {!opened && "Your details are only used to reply to you. See our Privacy Policy."}
+      <p aria-live="polite" className={`text-sm ${status === "error" ? (dark ? "text-[#ffb4a8]" : "text-[#b42318]") : sub}`}>
+        {status === "error"
+          ? `Sorry, your message could not be sent. Please try again, call ${site.contact.phoneDisplay} or email ${site.contact.email}.`
+          : "Your details go only to our office and are used to reply to you. See our Privacy Policy."}
       </p>
     </form>
   );

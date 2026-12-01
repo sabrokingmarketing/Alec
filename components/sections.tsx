@@ -79,9 +79,11 @@ export function ServicesList({ withHeader = true }: { withHeader?: boolean }) {
         {withHeader && (
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHead eyebrow="Services" title="Ten ways we help West Rand clients." />
-            <Link href="/services" className="btn btn-ghost self-start md:self-auto">
+            <Link href="/services" className="btn-pill btn-pill-dark self-start md:self-auto">
               See all services
-              <ArrowRight className="nudge size-4" aria-hidden="true" />
+              <span className="btn-pill-icon">
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </span>
             </Link>
           </div>
         )}
@@ -155,13 +157,17 @@ export function BailMoment() {
           ))}
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <a href={site.contact.phoneLink} className="btn btn-primary">
-            <Phone className="size-5" aria-hidden="true" />
+          <a href={site.contact.phoneLink} className="btn-pill btn-pill-primary">
             Call {site.contact.phoneDisplay}
+            <span className="btn-pill-icon">
+              <Phone className="size-5" aria-hidden="true" />
+            </span>
           </a>
-          <a href={whatsappLink("Hi, I need help with a bail application.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
-            <WhatsAppIcon className="size-5" />
+          <a href={whatsappLink("Hi, I need help with a bail application.")} target="_blank" rel="noopener noreferrer" className="btn-pill btn-pill-glass">
             WhatsApp us
+            <span className="btn-pill-icon">
+              <WhatsAppIcon className="size-5" />
+            </span>
           </a>
         </div>
       </div>
@@ -179,9 +185,11 @@ export function Faq() {
             Questions clients ask.
           </h2>
           <p className="mt-5 text-lg text-muted">Got questions? Feel free to reach out.</p>
-          <a href={site.contact.phoneLink} className="btn btn-primary mt-8">
-            <Phone className="size-5" aria-hidden="true" />
+          <a href={site.contact.phoneLink} className="btn-pill btn-pill-dark mt-8">
             Call {site.contact.phoneDisplay}
+            <span className="btn-pill-icon">
+              <Phone className="size-5" aria-hidden="true" />
+            </span>
           </a>
         </div>
         <div className="lg:col-span-7">
@@ -268,7 +276,7 @@ export function ContactBand() {
         </div>
         <div className="rounded-3xl border border-white/10 bg-ink-2 p-6 md:p-10 lg:col-span-7">
           <h3 className="font-serif text-3xl font-medium">Send us a message</h3>
-          <p className="mt-2 mb-8 text-soft">Fill in your details and send them straight to us on WhatsApp or by email.</p>
+          <p className="mt-2 mb-8 text-soft">Fill in your details and your message goes straight to our office inbox.</p>
           <ContactForm tone="dark" />
         </div>
       </div>
@@ -288,7 +296,7 @@ export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: st
         priority
         className="pointer-events-none absolute -right-20 bottom-0 w-[30rem] decor-tree md:w-[44rem]"
       />
-      <div className="wrap relative py-20 md:py-28" data-enter>
+      <div className="wrap relative pt-36 pb-20 md:pt-48 md:pb-28" data-enter>
         <p className="eyebrow text-teal">{eyebrow}</p>
         <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[1.02] font-medium md:text-7xl">{title}</h1>
         <p className="mt-6 max-w-2xl text-lg text-soft md:text-xl">{intro}</p>

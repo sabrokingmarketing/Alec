@@ -134,6 +134,85 @@ p {
   color: #fff;
 }
 
+/* Pill button with round arrow icon (from the LEXIQ reference) */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform 200ms var(--ease-out-soft),
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+.btn-pill-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  transition: transform 300ms var(--ease-out-soft);
+}
+.btn-pill:hover {
+  transform: translateY(-2px);
+}
+.btn-pill:hover .btn-pill-icon {
+  transform: rotate(-45deg);
+}
+.btn-pill:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 80ms;
+}
+.btn-pill-primary {
+  background: var(--color-green);
+  color: var(--color-ink);
+}
+.btn-pill-primary:hover {
+  background: #97d150;
+  box-shadow: 0 10px 24px -12px rgb(134 197 66 / 0.8);
+}
+.btn-pill-primary .btn-pill-icon {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-pill-light {
+  background: #fff;
+  color: var(--color-ink);
+}
+.btn-pill-light .btn-pill-icon {
+  background: var(--color-green);
+  color: var(--color-ink);
+}
+.btn-pill-dark {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-pill-dark .btn-pill-icon {
+  background: #fff;
+  color: var(--color-ink);
+}
+.btn-pill-glass {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  backdrop-filter: blur(8px);
+}
+.btn-pill-glass:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+.btn-pill-glass .btn-pill-icon {
+  background: #25d366;
+  color: #0b3d1f;
+}
+
 /* Text link: underline draws in on hover */
 .link-draw {
   background-image: linear-gradient(currentColor, currentColor);
@@ -198,6 +277,35 @@ p {
 [data-enter] > *:nth-child(5) {
   animation-delay: 320ms;
 }
+/* Hero photo settles in once on load */
+@keyframes hero-in {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.hero-photo {
+  animation: hero-in 1600ms var(--ease-out-soft) both;
+}
+
+/* Phone menu drops in under the pill */
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-drop {
+  transform-origin: top center;
+  animation: menu-drop 220ms var(--ease-out-soft) both;
+}
+
 /* Faint acacia tree from the logo, used as a background mark */
 .decor-tree {
   opacity: 0.07;
@@ -290,10 +398,12 @@ details[open] .faq-plus {
     scroll-behavior: auto !important;
   }
   .btn:hover,
+  .btn-pill:hover,
   .card-lift:hover {
     transform: none;
   }
-  .photo-zoom:hover img {
+  .photo-zoom:hover img,
+  .btn-pill:hover .btn-pill-icon {
     transform: none;
   }
 }

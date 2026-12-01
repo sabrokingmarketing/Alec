@@ -45,8 +45,8 @@ export default function PrivacyPage() {
                 <li>the subject of your enquiry and any message you choose to add.</li>
               </ul>
               <p className="mt-3">
-                This website has no user accounts and does not store your form details on a server. The contact form opens
-                WhatsApp or your email app with your message filled in, and you choose whether to send it.
+                This website has no user accounts and does not keep a database. When you use the contact form, your message
+                is passed by FormSubmit (formsubmit.co), an email forwarding service, straight to our office inbox.
               </p>
             </div>
             <div>
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
               <h2>Who we share it with</h2>
               <p className="mt-3">
                 We only share information where it is needed for your matter or where the law requires it. Messages you send
-                on WhatsApp or by email also pass through those services, under their own privacy policies. The map on this
+                through the contact form pass through FormSubmit, and messages on WhatsApp or by email pass through those services, under their own privacy policies. The map on this
                 site is provided by Google Maps.
               </p>
             </div>

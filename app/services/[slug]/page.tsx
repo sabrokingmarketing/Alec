@@ -49,7 +49,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden bg-ink text-white">
         <Image src="/images/acacia.png" alt="" width={538} height={297} priority className="decor-tree pointer-events-none absolute -right-20 bottom-0 w-[30rem] md:w-[44rem]" />
-        <div className="wrap relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-12">
+        <div className="wrap relative grid items-center gap-12 pt-32 pb-16 md:pt-44 md:pb-24 lg:grid-cols-12">
           <div className={seo.image ? "lg:col-span-7" : "lg:col-span-9"} data-enter>
             <nav aria-label="Breadcrumb" className="text-sm text-soft">
               <ol className="flex flex-wrap items-center gap-2">
@@ -67,19 +67,25 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <h1 className="mt-6 font-serif text-[2.75rem] leading-[1.02] font-medium sm:text-6xl xl:text-7xl">{seo.h1}</h1>
             <p className="mt-6 max-w-2xl text-lg text-soft md:text-xl">{seo.intro}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href={c.phoneLink} className="btn btn-primary">
-                <Phone className="size-5" aria-hidden="true" />
+              <a href={c.phoneLink} className="btn-pill btn-pill-primary">
                 Call {c.phoneDisplay}
+                <span className="btn-pill-icon">
+                  <Phone className="size-5" aria-hidden="true" />
+                </span>
               </a>
               {link ? (
-                <a href={link.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="btn-pill btn-pill-light">
                   {link.label}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  <span className="btn-pill-icon">
+                    <ArrowUpRight className="size-5" aria-hidden="true" />
+                  </span>
                 </a>
               ) : (
-                <a href={whatsappLink(`Hi, I need help with ${service.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
-                  <WhatsAppIcon className="size-5" />
+                <a href={whatsappLink(`Hi, I need help with ${service.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" className="btn-pill btn-pill-glass">
                   WhatsApp us
+                  <span className="btn-pill-icon">
+                    <WhatsAppIcon className="size-5" />
+                  </span>
                 </a>
               )}
             </div>
